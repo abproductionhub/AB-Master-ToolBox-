@@ -39,5 +39,14 @@ def main():
     print("--------------------------")
     print(f"Optimization win:  {improvement:.3f}s ({percent:.1f}% faster shell startup)")
 
+    # Measure first node call latency
+    print("\n⚡ First Call Latency")
+    print("==========================")
+    node_cmd = f'export NVM_DIR="{nvm_dir}"; . {lazy_load_script}; node -v'
+    node_start = time.perf_counter()
+    subprocess.run(f"bash -c '{node_cmd}'", shell=True, capture_output=True, text=True)
+    node_latency = time.perf_counter() - node_start
+    print(f"First node call:   {node_latency:.3f}s")
+
 if __name__ == "__main__":
     main()
