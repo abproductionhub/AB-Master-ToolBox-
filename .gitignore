@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+scripts/test_overhead.sh
+scripts/test_pure_bash.sh
+scripts/test_resolution.sh
